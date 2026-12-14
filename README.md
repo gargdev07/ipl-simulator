@@ -1,107 +1,62 @@
 # IPL Match Simulator
 
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=FFDF00)](https://vitejs.dev)
-[![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)](https://www.chartjs.org)
+A browser based T20 innings simulator built with React and Vite. It lets you choose a scoring profile, follow a seeded ball by ball innings, and compare theoretical score summaries with Monte Carlo outcomes.
 
-An interactive, web-based simulation engine that models Indian Premier League (IPL) cricket matches using stochastic mathematical modeling. The application runs dynamic simulations using **Markov Chain State Transitions** to determine ball-by-ball outcomes based on realistic game parameters.
+## What it models
 
----
-## Project Overview
+Each ball draws from a seven outcome distribution: dot ball, 1, 2, 3, 4, 6, or wicket. The selected profile (Aggressive, Balanced, or Conservative) and innings phase (Powerplay, Middle, or Death) determine the probabilities. The chase stops at the target, ten wickets, or 20 overs. A seeded PRNG makes a run repeatable when the same profile and seed are used.
 
-This simulator provides a detailed simulation of T20 cricket matches, capturing the real-world variance, momentum shifts, and strategic decisions in an IPL match. Instead of purely random number generation, it models cricket as a series of discrete state changes, factoring in team profiles, match phases, and historical IPL performance metrics.
-
----
-## Mathematical and Simulation Engine
-
-The core simulation is built upon a **Discrete-Time Markov Chain (DTMC)**. Each ball represents a state transition from a set of batting-bowling conditions.
-
-### State Space and Transitions
-A state is defined by the tuple:
-$$S = (\text{Runs}, \text{Wickets}, \text{Balls Bowled}, \text{Match Phase})$$
-
-The outcome of each ball is modeled as a transition probability:
-$$P(X_{n+1} = j \mid X_n = i)$$
-
-Where the transition matrix $P$ dynamically shifts based on three primary dimensions:
-
-### Match Phase
-
-o **Powerplay (Overs 1-6)**: High boundary probability ($4$s and $6$s) accompanied by a moderately high risk of wickets, mimicking fielding restrictions.
-
-o **Middle Overs (Overs 7-15)**: High probability of strike rotation ($1$s and $2$s), low risk of wickets, and lower boundary rate.
-
-o **Death Overs (Overs 16-20)**: Maximum boundary attempt rate, resulting in a bimodal distribution of either maximum runs or high wicket frequencies.
-
-### Team Profiles (Playstyle Matrix)
-
-o **Aggressive**: Shifted probability distribution favoring high-value runs ($4$s and $6$s) but increases the transition probability to the "Wicket" state.
-
-o **Balanced**: Standard distribution derived from historical tournament averages.
-
-o **Conservative**: Higher probability of dot balls and singles, minimizing the likelihood of transitioning to a wicket state.
-
-### Chasing Pressure (Dynamic Scaling)
-
-o When simulating the second innings, the transition matrix dynamically adjusts based on the Required Run Rate ($RRR$). As $RRR$ increases, the probability matrix tilts toward high-risk, high-reward outcomes.
-
----
+The probability tables are hand set project assumptions. They are not estimated from historical IPL ball by ball data. The Monte Carlo charts show outcomes under those assumptions; they are not match predictions or betting advice.
 
 ## Features
 
-o **Interactive Configuration**: Select competing teams and set tactical profiles (Aggressive, Balanced, Conservative) before kick-off.
+- Configure batting profiles and a reproducible random seed.
+- Step through ball by ball score updates and scorecards.
+- Inspect phase summaries and over by over scoring.
+- Estimate chase rates across target values by running repeated simulations.
+- Review the simulation engine independently from the React interface.
 
-o **Ball-by-Ball Simulation**: Watch the match unfold in real-time with micro-animations, or skip directly to the end of an over/innings.
+## Stack
 
-o **Real-time Live Charts**:
+React, Vite, and plain JavaScript. The simulation core is in `src/engine.js`; the interface is in `src/App.jsx`.
 
-o **Worm Graph** (Live Chart): Cumulative run progression of both teams across 20 overs.
+## Run locally
 
-o **Run Rate Tracker** (Live Chart): Over-by-over run rate comparison.
+Requires Node.js compatible with the locked Vite version and npm.
 
-o **Win Probability Index** (Live Chart): Dynamic win probability update based on remaining runs, balls, and wickets (calculated using simulated Monte Carlo outcomes).
-
-o **Detailed Scorecard**: Fully formatted batting and bowling scorecards showing runs, balls faced, strike rates, overs, maidens, runs conceded, and wickets.
-
----
-
-## Technical Stack
-
-o **Frontend Framework**: React 18+ (Functional Components, Hooks)
-
-o **Build System**: Vite (highly optimized, fast hot module replacement)
-
-o **Data Visualization**: Chart.js / React-Chartjs-2
-
-o **Styling**: Vanilla CSS (glassmorphism UI, custom variable themes, responsive grid layouts)
-
----
-
-## Running the Simulator Locally
-
-### Prerequisites
-
-o Node.js (version 16 or higher)
-
-o npm (Node Package Manager)
-
-### Steps
-
-#### 1. Clone the repository
 ```bash
 git clone https://github.com/gargdev07/ipl-simulator.git
 cd ipl-simulator
-```
-
-#### 2. Install dependencies
-```bash
-npm install
-```
-
-#### 3. Run the development server
-```bash
+npm ci
 npm run dev
 ```
 
-#### 4. Open in browser
-Navigate to the local URL provided by Vite (typically http://localhost:5173).
+Open the local URL printed by Vite.
+
+## Checks
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+The Node built in test runner checks phase boundaries, probability distributions, seeded determinism, innings limits, score totals, and Monte Carlo output ranges.
+
+## Limitations
+
+The model does not use player statistics, batting order, strike rotation, extras, bowling matchups, or historical calibration. It treats ball outcomes as draws from fixed profile and phase distributions. Add a documented dataset and calibration method before interpreting these values as representative of real IPL matches.
+
+## Repository layout
+
+```text
+src/
+  App.jsx       React interface
+  engine.js     deterministic simulation and summary functions
+tests/
+  engine.test.js
+```
+
+## Project status
+
+This is an educational simulation project. Results are exploratory and depend on the selected assumptions.
