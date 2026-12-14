@@ -1,0 +1,1674 @@
+{
+  "model_version": 1,
+  "source": {
+    "name": "Cricsheet Indian Premier League match data",
+    "url": "https://cricsheet.org/downloads/ipl_json.zip",
+    "license": "Open Data Commons Attribution License (ODC-By) 1.0",
+    "license_url": "https://cricsheet.org/licensing/",
+    "data_format": "JSON",
+    "source_match_count": 1243
+  },
+  "training": {
+    "season_start": 2007,
+    "season_end": 2025,
+    "train_through": 2025,
+    "matches": 1169,
+    "legal_balls": 267801,
+    "eligible_batters": 278,
+    "minimum_batter_balls": 120,
+    "profile_cutoffs_strike_rate": {
+      "conservative_below": 122.13308176293582,
+      "aggressive_at_or_above": 137.71095279907547
+    },
+    "prior_strength_deliveries": 50.0
+  },
+  "phases": [
+    "Powerplay",
+    "Middle",
+    "Death"
+  ],
+  "profiles": {
+    "Conservative": {
+      "Powerplay": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.45031194496049654
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.039856766633321765
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.27577000183737216
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0015804871077720842
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.05278337382357144
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.00020576526550027558
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.007763081068942286
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.14238635853255213
+        },
+        {
+          "runs": 4,
+          "wickets": 1,
+          "label": "4+W",
+          "probability": 6.853398117714309e-05
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0066645775064818405
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 1.6332196884633444e-07
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.02095535185676663
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0006906477757589368
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 6.939142151358635e-05
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.000686809709491048
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 0.00013714962333870935
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 8.574403364432559e-07
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 4.083049221158361e-08
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 4.083049221158361e-08
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 6.865647265377784e-05
+        }
+      ],
+      "Middle": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.2988301166662808
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.04275944273591384
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.4635654923222104
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0018808597504217303
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 1.994528741193865e-08
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.07563366196058488
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.0001485576864188462
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.005543314747061959
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 5.983586223581597e-08
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.08065190465044936
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0026733402704798136
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 9.8865598454994e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.026825598200236833
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0007941958147755099
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 5.02106654365626e-05
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0003463088286162461
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 7.97811496477546e-08
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0001484579599817865
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 4.9432799227497e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 5.983586223581597e-08
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 1.994528741193865e-08
+        }
+      ],
+      "Death": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.21446886653921812
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.08202668292097266
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.4158211139740855
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.008476731406828655
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 3.6941604558594e-07
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.10018712400373112
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.0012483602545276555
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.008218118009955762
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 5.17182463820316e-07
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.11198288864876846
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0034917130745573933
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 0.00026733161554872136
+        },
+        {
+          "runs": 5,
+          "wickets": 2,
+          "label": "5+W",
+          "probability": 8.896277209800607e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.050136480758041724
+        },
+        {
+          "runs": 6,
+          "wickets": 1,
+          "label": "6+W",
+          "probability": 7.3883209117188e-08
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0019751346059716105
+        },
+        {
+          "runs": 7,
+          "wickets": 1,
+          "label": "7+W",
+          "probability": 8.911053851624045e-05
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0005374707930438958
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0002689570461492995
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 8.925830493447482e-05
+        },
+        {
+          "runs": 10,
+          "wickets": 1,
+          "label": "10+W",
+          "probability": 8.896277209800607e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0003570332197378993
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 8.903665530712327e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 8.955383777094359e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 7.3883209117188e-08
+        },
+        {
+          "runs": 15,
+          "wickets": 0,
+          "label": "15",
+          "probability": 7.3883209117188e-08
+        }
+      ]
+    },
+    "Balanced": {
+      "Powerplay": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.4097174350978055
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.03790760778158157
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.29579168601133593
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0014434806970639415
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.053358163546693364
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 4.736765560502053e-05
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.006743895998831447
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.1510916980117525
+        },
+        {
+          "runs": 4,
+          "wickets": 1,
+          "label": "4+W",
+          "probability": 1.4089130162111998e-08
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0054667304387661575
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 9.459441990841995e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.035781431237947414
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0014436779448862111
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0002366551193329952
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0005206074486202004
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 2.369087236759132e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.00026027554604977595
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 2.3648604977104987e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 1.4089130162111998e-08
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 4.73253882145342e-05
+        }
+      ],
+      "Middle": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.27178654857647794
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.040746983279858096
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.4682099780115294
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.001885995112753444
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 1.5842462379071712e-05
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.07875091753131086
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.00020600958684858047
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.00567365507287746
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 3.169132208265989e-05
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.08926035562719055
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.00258358803804295
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 3.1710514056209295e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.038771844520683434
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0013632578274892424
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0002536457285025755
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.00020609275206729454
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 3.169771940717636e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0001584694050623324
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 1.9191973549404034e-08
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 3.169132208265989e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 6.397324516468011e-09
+        }
+      ],
+      "Death": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.19616645713709
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.0780842996591996
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.40876848722563613
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.007161477859907361
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 3.27823424149666e-05
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.10368924112963909
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.0006543714819443088
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.0089600022073064
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 0.00019606993903946912
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.1118411902092209
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0056244253236515515
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 0.00013083087966188223
+        },
+        {
+          "runs": 5,
+          "wickets": 2,
+          "label": "5+W",
+          "probability": 2.713545436219402e-08
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.07299909923045182
+        },
+        {
+          "runs": 6,
+          "wickets": 1,
+          "label": "6+W",
+          "probability": 3.2673800597517816e-05
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.003957437377727812
+        },
+        {
+          "runs": 7,
+          "wickets": 1,
+          "label": "7+W",
+          "probability": 8.140636308658207e-08
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0007197462185937066
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0005231878413757181
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 9.807567270127785e-05
+        },
+        {
+          "runs": 10,
+          "wickets": 1,
+          "label": "10+W",
+          "probability": 2.713545436219402e-08
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.00022906936508933326
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 3.270093605188002e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 9.818421451872663e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 2.713545436219402e-08
+        },
+        {
+          "runs": 15,
+          "wickets": 0,
+          "label": "15",
+          "probability": 2.713545436219402e-08
+        }
+      ]
+    },
+    "Aggressive": {
+      "Powerplay": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.39210571647205317
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.037689341035867
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.2726356135880222
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0015517854899119432
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.051767989150407284
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 7.391653301999055e-05
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.006429924895130095
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.17352072119846798
+        },
+        {
+          "runs": 4,
+          "wickets": 1,
+          "label": "4+W",
+          "probability": 2.1985881326588506e-08
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.006649805694277307
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 8.794352530635402e-08
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.053623520583786714
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0025478888222350256
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0004061781645680593
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0005173497734959541
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 3.696925945065857e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0003692748627613805
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 2.1985881326588506e-08
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 3.6903301806678806e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 3.696925945065857e-05
+        }
+      ],
+      "Middle": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.2531220430147792
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.040499747116811424
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.44881676903983336
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0019273181980513753
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 9.96969030704357e-09
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.0770455130639113
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.00014829435786592574
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.005164716112709598
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 2.4709079850782928e-05
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.09727353595237416
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.003557399650500942
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 4.9418159701565855e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.06841869856731483
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.002716822360129891
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0006173979964894408
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.00037053650085867347
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 4.939822032095177e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 9.888616785466694e-05
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 4.938825063064472e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 2.4709079850782928e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 2.468914047016884e-05
+        }
+      ],
+      "Death": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.18279281092955948
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.06886670553956484
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.3749450462553442
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.00669578963997082
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 0.00021733369140864318
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.1006353205081402
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.0010336546278460772
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.00979449780785944
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 5.4592830151865966e-05
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.12585798400448572
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.006962753587102187
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 0.00010896008873877092
+        },
+        {
+          "runs": 5,
+          "wickets": 2,
+          "label": "5+W",
+          "probability": 4.511431299220392e-08
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.11219254279895623
+        },
+        {
+          "runs": 6,
+          "wickets": 1,
+          "label": "6+W",
+          "probability": 4.511431299220392e-08
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.00663375294817524
+        },
+        {
+          "runs": 7,
+          "wickets": 1,
+          "label": "7+W",
+          "probability": 0.00010868940286081769
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0015222832404333383
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0006527229032338047
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 5.4502601525881556e-05
+        },
+        {
+          "runs": 10,
+          "wickets": 1,
+          "label": "10+W",
+          "probability": 4.511431299220392e-08
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0004893955559081289
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 9.022862598440784e-08
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 0.0002717911786215325
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 5.4322144273912735e-05
+        },
+        {
+          "runs": 15,
+          "wickets": 0,
+          "label": "15",
+          "probability": 5.4322144273912735e-05
+        }
+      ]
+    },
+    "League Average": {
+      "Powerplay": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.41108792846497766
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.03817585692995529
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.28484053651266766
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0015022354694485842
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.0527451564828614
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 8.34575260804769e-05
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.006819672131147541
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.1568166915052161
+        },
+        {
+          "runs": 4,
+          "wickets": 1,
+          "label": "4+W",
+          "probability": 1.1922503725782415e-05
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.006056631892697466
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 4.769001490312966e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.03896274217585693
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.001669150521609538
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.00026229508196721314
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.000548435171385991
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 4.769001490312966e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.0002503725782414307
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 1.1922503725782415e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 1.1922503725782415e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 4.769001490312966e-05
+        }
+      ],
+      "Middle": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.27010365917702855
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.04099506346397783
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.4611096298809899
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.0018986677008346058
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 8.07943702482811e-06
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.07768378699372228
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.00017774761454621843
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.005485937739858286
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 2.423831107448433e-05
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.09047353580402517
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.0029166767659629476
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 4.847662214896866e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.04651331895193543
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.0017128406492635593
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.00033933635504278064
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0002827802958689838
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 3.231774809931244e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.00013735042942207787
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 2.423831107448433e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 2.423831107448433e-05
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 8.07943702482811e-06
+        }
+      ],
+      "Death": [
+        {
+          "runs": 0,
+          "wickets": 0,
+          "label": "0",
+          "probability": 0.19549497132407948
+        },
+        {
+          "runs": 0,
+          "wickets": 1,
+          "label": "0+W",
+          "probability": 0.0760036572188513
+        },
+        {
+          "runs": 1,
+          "wickets": 0,
+          "label": "1",
+          "probability": 0.3997506441692295
+        },
+        {
+          "runs": 1,
+          "wickets": 1,
+          "label": "1+W",
+          "probability": 0.007264566536447511
+        },
+        {
+          "runs": 1,
+          "wickets": 2,
+          "label": "1+W",
+          "probability": 8.31186102568365e-05
+        },
+        {
+          "runs": 2,
+          "wickets": 0,
+          "label": "2",
+          "probability": 0.10210290083949797
+        },
+        {
+          "runs": 2,
+          "wickets": 1,
+          "label": "2+W",
+          "probability": 0.000881057268722467
+        },
+        {
+          "runs": 3,
+          "wickets": 0,
+          "label": "3",
+          "probability": 0.009076552240046547
+        },
+        {
+          "runs": 3,
+          "wickets": 1,
+          "label": "3+W",
+          "probability": 0.0001163660543595711
+        },
+        {
+          "runs": 4,
+          "wickets": 0,
+          "label": "4",
+          "probability": 0.11614994597290333
+        },
+        {
+          "runs": 5,
+          "wickets": 0,
+          "label": "5",
+          "probability": 0.005635441775413515
+        },
+        {
+          "runs": 5,
+          "wickets": 1,
+          "label": "5+W",
+          "probability": 0.0001496134984623057
+        },
+        {
+          "runs": 5,
+          "wickets": 2,
+          "label": "5+W",
+          "probability": 1.66237220513673e-05
+        },
+        {
+          "runs": 6,
+          "wickets": 0,
+          "label": "6",
+          "probability": 0.08070817055938825
+        },
+        {
+          "runs": 6,
+          "wickets": 1,
+          "label": "6+W",
+          "probability": 1.66237220513673e-05
+        },
+        {
+          "runs": 7,
+          "wickets": 0,
+          "label": "7",
+          "probability": 0.004405286343612335
+        },
+        {
+          "runs": 7,
+          "wickets": 1,
+          "label": "7+W",
+          "probability": 4.98711661541019e-05
+        },
+        {
+          "runs": 8,
+          "wickets": 0,
+          "label": "8",
+          "probability": 0.0009309284348765688
+        },
+        {
+          "runs": 9,
+          "wickets": 0,
+          "label": "9",
+          "probability": 0.0005153353835923864
+        },
+        {
+          "runs": 10,
+          "wickets": 0,
+          "label": "10",
+          "probability": 8.31186102568365e-05
+        },
+        {
+          "runs": 10,
+          "wickets": 1,
+          "label": "10+W",
+          "probability": 1.66237220513673e-05
+        },
+        {
+          "runs": 11,
+          "wickets": 0,
+          "label": "11",
+          "probability": 0.000332474441027346
+        },
+        {
+          "runs": 12,
+          "wickets": 0,
+          "label": "12",
+          "probability": 3.32474441027346e-05
+        },
+        {
+          "runs": 13,
+          "wickets": 0,
+          "label": "13",
+          "probability": 0.0001496134984623057
+        },
+        {
+          "runs": 14,
+          "wickets": 0,
+          "label": "14",
+          "probability": 1.66237220513673e-05
+        },
+        {
+          "runs": 15,
+          "wickets": 0,
+          "label": "15",
+          "probability": 1.66237220513673e-05
+        }
+      ]
+    }
+  },
+  "method": "Each model event represents one legal ball. Runs and dismissals on a wide or no-ball are attached to the next legal ball in the same over (or the final legal ball if the extra occurs at the end of an over). Batter style groups use strike-rate terciles among players with at least 120 training legal balls. Phase/style frequencies are smoothed toward the phase-wide distribution with a 50-delivery prior.",
+  "generated_on": "2026-12-15"
+}

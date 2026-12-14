@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from "react";
- 
-import { OUTCOME_RUNS, TEAM_PROFILES, simulateInnings, theoreticalStats, winProbabilityVsTarget } from "./engine.js";
+
+import { CALIBRATED_MODEL, getAvailableProfiles, getOutcomeEvents, simulateInnings, theoreticalStats, winProbabilityVsTarget } from "./engine.js";
+import calibrationReport from "../reports/calibration.json";
 
 // ─── COLOR PALETTE ───────────────────────────────────────────────────────────
  
-const PROFILE_COLORS = { Aggressive: "#ff4d4d", Conservative: "#4da6ff", Balanced: "#4dff91" };
+const PROFILE_COLORS = { Aggressive: "#ff4d4d", Conservative: "#4da6ff", Balanced: "#4dff91", "League Average": "#fbbf24" };
 const PHASE_COLORS = { Powerplay: "#c084fc", Middle: "#34d399", Death: "#fb923c" };
  
 // ─── MINI CHART COMPONENTS ───────────────────────────────────────────────────
@@ -154,7 +155,7 @@ function Scorecard({ innings, label, isChasing, target }) {
  
 // ─── LIVE BALL ANIMATOR ───────────────────────────────────────────────────────
  
-function LiveSimulator({ profileA, profileB }) {
+function LiveSimulator({ profileA, profileB, model }) {
   const [state, setState] = useState(null);
   const [animating, setAnimating] = useState(false);
   const [currentInn, setCurrentInn] = useState(1);
@@ -165,10 +166,10 @@ function LiveSimulator({ profileA, profileB }) {
  
   const startSim = useCallback(() => {
     if (animating) return;
-    const inn1 = simulateInnings(profileA, null, seed);
+    const inn1 = simulateInnings(profileA, null, seed, model);
     innings1.current = inn1;
     const target = inn1.totalRuns + 1;
-    const inn2 = simulateInnings(profileB, target, seed + 1000);
+    const inn2 = simulateInnings(profileB, target, seed + 1000, model);
  
     ballIdx.current = 0;
     setCurrentInn(1);
@@ -209,7 +210,7 @@ function LiveSimulator({ profileA, profileB }) {
       }
     };
     timerRef.current = setTimeout(tick, 200);
-  }, [profileA, profileB, seed, animating]);
+  }, [profileA, profileB, seed, animating, model]);
  
   useEffect(() => () => clearTimeout(timerRef.current), []);
  
@@ -303,18 +304,22 @@ function LiveSimulator({ profileA, profileB }) {
  
 // ─── THEORY TAB ──────────────────────────────────────────────────────────────
  
-function TheoryPanel() {
+function TheoryPanel({ model }) {
   const [profile, setProfile] = useState("Balanced");
-  const stats = theoreticalStats(profile);
+  const availableProfiles = getAvailableProfiles(model);
+  const activeProfile = availableProfiles.includes(profile)
+    ? profile
+    : (model === "cricsheet" ? "League Average" : "Balanced");
+  const stats = theoreticalStats(activeProfile, model);
  
   return (
     <div>
       <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
-        {["Aggressive", "Conservative", "Balanced"].map(p => (
+        {availableProfiles.map(p => (
           <button key={p} onClick={() => setProfile(p)} style={{
-            padding: "8px 18px", borderRadius: 999, border: `1px solid ${profile === p ? PROFILE_COLORS[p] : "#333"}`,
-            background: profile === p ? PROFILE_COLORS[p] + "22" : "transparent",
-            color: profile === p ? PROFILE_COLORS[p] : "#666", fontWeight: 700, fontSize: 12, cursor: "pointer", letterSpacing: 0.5,
+            padding: "8px 18px", borderRadius: 999, border: `1px solid ${activeProfile === p ? PROFILE_COLORS[p] : "#333"}`,
+            background: activeProfile === p ? PROFILE_COLORS[p] + "22" : "transparent",
+            color: activeProfile === p ? PROFILE_COLORS[p] : "#666", fontWeight: 700, fontSize: 12, cursor: "pointer", letterSpacing: 0.5,
           }}>{p}</button>
         ))}
       </div>
@@ -329,7 +334,7 @@ function TheoryPanel() {
         ].map(item => (
           <div key={item.label} style={{ background: "#0f0f1a", borderRadius: 12, padding: 16, border: "1px solid #ffffff0a" }}>
             <div style={{ fontSize: 11, color: "#555", marginBottom: 6, textTransform: "uppercase", letterSpacing: 1 }}>{item.label}</div>
-            <div style={{ fontSize: 28, fontWeight: 900, fontFamily: "monospace", color: PROFILE_COLORS[profile] }}>
+            <div style={{ fontSize: 28, fontWeight: 900, fontFamily: "monospace", color: PROFILE_COLORS[activeProfile] }}>
               {item.value}<span style={{ fontSize: 13, color: "#555", marginLeft: 4 }}>{item.unit}</span>
             </div>
           </div>
@@ -340,8 +345,8 @@ function TheoryPanel() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 20 }}>
         {["Powerplay", "Middle", "Death"].map(phase => {
           const s = stats[phase];
-          const probs = TEAM_PROFILES[profile][phase];
-          const labels = ["Dot", "1", "2", "3", "4", "6", "W"];
+          const events = getOutcomeEvents(activeProfile, phase, model);
+          const maxProbability = Math.max(...events.map((event) => event.probability));
           return (
             <div key={phase} style={{ background: "#0f0f1a", borderRadius: 12, padding: 16, border: `1px solid ${PHASE_COLORS[phase]}22` }}>
               <div style={{ fontSize: 12, fontWeight: 700, color: PHASE_COLORS[phase], marginBottom: 12, letterSpacing: 1 }}>{phase.toUpperCase()}</div>
@@ -349,13 +354,14 @@ function TheoryPanel() {
                 {(s.expRunsPerBall * 6).toFixed(2)} <span style={{ fontSize: 11, color: "#555", fontWeight: 400 }}>RPO</span>
               </div>
               <div style={{ fontSize: 12, color: "#666", marginBottom: 12 }}>Wicket P: {(s.wicketProb * 100).toFixed(1)}% / ball</div>
-              <div style={{ display: "flex", gap: 3 }}>
-                {probs.map((p, i) => (
-                  <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
-                    <div style={{ height: 40, width: "100%", display: "flex", alignItems: "flex-end" }}>
-                      <div style={{ width: "100%", height: `${p * 100 * 2.5}px`, background: i === 6 ? "#ff4d4d" : PHASE_COLORS[phase], opacity: 0.8, borderRadius: "2px 2px 0 0", minHeight: 2 }} />
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(54px, 1fr))", gap: 6 }}>
+                {events.map((event) => (
+                  <div key={`${event.runs}-${event.wickets}`} title={`${event.probability.toFixed(4)} probability`} style={{ textAlign: "center", background: "#ffffff08", borderRadius: 6, padding: 5 }}>
+                    <div style={{ fontSize: 10, color: event.wickets ? "#ff7777" : "#ddd" }}>{event.label === "0" ? "Dot" : event.label}</div>
+                    <div style={{ height: 4, background: "#ffffff12", borderRadius: 2, margin: "4px 0" }}>
+                      <div style={{ width: `${(event.probability / maxProbability) * 100}%`, height: "100%", background: event.wickets ? "#ff4d4d" : PHASE_COLORS[phase], borderRadius: 2 }} />
                     </div>
-                    <div style={{ fontSize: 9, color: "#555" }}>{labels[i]}</div>
+                    <div style={{ fontSize: 9, color: "#777" }}>{(event.probability * 100).toFixed(1)}%</div>
                   </div>
                 ))}
               </div>
@@ -366,15 +372,12 @@ function TheoryPanel() {
  
       {/* Absorbing chain */}
       <div style={{ background: "#0f0f1a", borderRadius: 12, padding: 16, border: "1px solid #ffffff0a" }}>
-        <div style={{ fontSize: 13, fontWeight: 700, color: "#fff", marginBottom: 12 }}>Absorbing Chain — Expected Partnership (balls & runs before wicket)</div>
+        <div style={{ fontSize: 13, fontWeight: 700, color: "#fff", marginBottom: 12 }}>Independent-event estimate — expected balls and runs per wicket</div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
           {["Powerplay", "Middle", "Death"].map(phase => {
-            const p = TEAM_PROFILES[profile][phase][6];
+            const p = stats[phase].expWicketsPerBall;
             const expBalls = p > 0 ? (1 / p).toFixed(1) : "∞";
-            const nonWicketProbs = TEAM_PROFILES[profile][phase].slice(0, 6);
-            const nonWicketTotal = nonWicketProbs.reduce((s, x) => s + x, 0);
-            const expRunsPerBall = nonWicketProbs.reduce((s, x, i) => s + x * OUTCOME_RUNS[i], 0) / (nonWicketTotal || 1);
-            const expRuns = p > 0 ? (expRunsPerBall / p).toFixed(1) : "∞";
+            const expRuns = p > 0 ? (stats[phase].expRunsPerBall / p).toFixed(1) : "∞";
             return (
               <div key={phase} style={{ textAlign: "center" }}>
                 <div style={{ fontSize: 11, color: PHASE_COLORS[phase], marginBottom: 8, fontWeight: 700 }}>{phase}</div>
@@ -393,32 +396,36 @@ function TheoryPanel() {
  
 // ─── WIN PROBABILITY TAB ─────────────────────────────────────────────────────
  
-function WinProbPanel() {
+function WinProbPanel({ model }) {
   const [chasingProfile, setChasingProfile] = useState("Balanced");
   const [nSims, setNSims] = useState(500);
   const [computing, setComputing] = useState(false);
   const [data, setData] = useState(null);
- 
+  const availableProfiles = getAvailableProfiles(model);
+  const activeProfile = availableProfiles.includes(chasingProfile)
+    ? chasingProfile
+    : (model === "cricsheet" ? "League Average" : "Balanced");
+
   const compute = useCallback(() => {
     setComputing(true);
     setTimeout(() => {
       const targets = [];
       for (let t = 140; t <= 210; t += 5) targets.push(t);
-      const result = winProbabilityVsTarget(targets, chasingProfile, nSims, 0);
+      const result = winProbabilityVsTarget(targets, activeProfile, nSims, 0, model);
       setData(result);
       setComputing(false);
     }, 50);
-  }, [chasingProfile, nSims]);
+  }, [activeProfile, nSims, model]);
  
   return (
     <div>
       <div style={{ display: "flex", gap: 12, marginBottom: 24, flexWrap: "wrap", alignItems: "center" }}>
         <div style={{ display: "flex", gap: 8 }}>
-          {["Aggressive", "Conservative", "Balanced"].map(p => (
+          {availableProfiles.map(p => (
             <button key={p} onClick={() => setChasingProfile(p)} style={{
-              padding: "8px 16px", borderRadius: 999, border: `1px solid ${chasingProfile === p ? PROFILE_COLORS[p] : "#333"}`,
-              background: chasingProfile === p ? PROFILE_COLORS[p] + "22" : "transparent",
-              color: chasingProfile === p ? PROFILE_COLORS[p] : "#666", fontWeight: 700, fontSize: 12, cursor: "pointer",
+              padding: "8px 16px", borderRadius: 999, border: `1px solid ${activeProfile === p ? PROFILE_COLORS[p] : "#333"}`,
+              background: activeProfile === p ? PROFILE_COLORS[p] + "22" : "transparent",
+              color: activeProfile === p ? PROFILE_COLORS[p] : "#666", fontWeight: 700, fontSize: 12, cursor: "pointer",
             }}>{p}</button>
           ))}
         </div>
@@ -444,7 +451,7 @@ function WinProbPanel() {
       {data ? (
         <div>
           <div style={{ background: "#0f0f1a", borderRadius: 16, padding: 20, border: "1px solid #ffffff0a", marginBottom: 16 }}>
-            <div style={{ fontSize: 13, color: "#666", marginBottom: 16 }}>Win Probability vs Target Score · {chasingProfile} Profile · {nSims} sims each</div>
+            <div style={{ fontSize: 13, color: "#666", marginBottom: 16 }}>Win Probability vs Target Score · {activeProfile} Profile · {nSims} sims each · {model === "cricsheet" ? "historical-model scenarios" : "hand-set scenarios"}</div>
             <WinProbChart data={data} />
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(100px, 1fr))", gap: 8 }}>
@@ -473,18 +480,20 @@ function WinProbPanel() {
  
 // ─── EXPERIMENT 2 TAB ────────────────────────────────────────────────────────
  
-function ProfileComparePanel() {
+function ProfileComparePanel({ model }) {
   const [results, setResults] = useState(null);
   const [computing, setComputing] = useState(false);
   const [nSims, setNSims] = useState(300);
- 
+  const profiles = getAvailableProfiles(model);
+  const visibleProfiles = profiles.filter((profile) => results?.[profile]);
+
   const run = useCallback(() => {
     setComputing(true);
     setTimeout(() => {
       const out = {};
-      for (const profile of ["Aggressive", "Conservative", "Balanced"]) {
+      for (const profile of getAvailableProfiles(model)) {
         const innings = [];
-        for (let i = 0; i < nSims; i++) innings.push(simulateInnings(profile, null, 500 + i));
+        for (let i = 0; i < nSims; i++) innings.push(simulateInnings(profile, null, 500 + i, model));
         const scores = innings.map(r => r.totalRuns);
         const mean = scores.reduce((a, b) => a + b, 0) / scores.length;
         const std = Math.sqrt(scores.map(s => (s - mean) ** 2).reduce((a, b) => a + b, 0) / scores.length);
@@ -508,7 +517,7 @@ function ProfileComparePanel() {
       setResults(out);
       setComputing(false);
     }, 50);
-  }, [nSims]);
+  }, [nSims, model]);
  
   return (
     <div>
@@ -536,7 +545,7 @@ function ProfileComparePanel() {
         <div>
           {/* Summary grid */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, marginBottom: 20 }}>
-            {["Aggressive", "Conservative", "Balanced"].map(profile => {
+            {visibleProfiles.map(profile => {
               const r = results[profile];
               const col = PROFILE_COLORS[profile];
               const maxMean = Math.max(...Object.values(results).map(x => Number(x.mean)));
@@ -590,9 +599,14 @@ const TABS = [
  
 export default function App() {
   const [tab, setTab] = useState("sim");
-  const [profileA, setProfileA] = useState("Aggressive");
-  const [profileB, setProfileB] = useState("Balanced");
- 
+  const [model, setModel] = useState("cricsheet");
+  const [profileA, setProfileA] = useState("League Average");
+  const [profileB, setProfileB] = useState("Aggressive");
+  const availableProfiles = getAvailableProfiles(model);
+  const activeProfileA = availableProfiles.includes(profileA) ? profileA : (model === "cricsheet" ? "League Average" : "Balanced");
+  const activeProfileB = availableProfiles.includes(profileB) ? profileB : (model === "cricsheet" ? "League Average" : "Balanced");
+  const leagueValidation = calibrationReport.metrics_by_batter_style_and_phase["League Average"];
+
   return (
     <div style={{
       minHeight: "100vh",
@@ -628,29 +642,29 @@ export default function App() {
             }}>🏏</div>
             <div>
               <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: -0.5, lineHeight: 1 }}>IPL Match Simulator</div>
-              <div style={{ fontSize: 11, color: "#555", marginTop: 3, letterSpacing: 1 }}>STOCHASTIC PROCESSES · MARKOV CHAIN MODEL</div>
+              <div style={{ fontSize: 11, color: "#555", marginTop: 3, letterSpacing: 1 }}>STOCHASTIC PROCESSES · HISTORICAL EVENT MODEL</div>
             </div>
  
             {tab === "sim" && (
               <div style={{ marginLeft: "auto", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
                 <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                   <span style={{ fontSize: 11, color: "#555" }}>Team A:</span>
-                  {["Aggressive", "Conservative", "Balanced"].map(p => (
+                  {availableProfiles.map(p => (
                     <button key={p} onClick={() => setProfileA(p)} style={{
-                      padding: "5px 12px", borderRadius: 999, border: `1px solid ${profileA === p ? PROFILE_COLORS[p] : "#333"}`,
-                      background: profileA === p ? PROFILE_COLORS[p] + "22" : "transparent",
-                      color: profileA === p ? PROFILE_COLORS[p] : "#555", fontSize: 11, cursor: "pointer", fontWeight: 700,
+                      padding: "5px 12px", borderRadius: 999, border: `1px solid ${activeProfileA === p ? PROFILE_COLORS[p] : "#333"}`,
+                      background: activeProfileA === p ? PROFILE_COLORS[p] + "22" : "transparent",
+                      color: activeProfileA === p ? PROFILE_COLORS[p] : "#555", fontSize: 11, cursor: "pointer", fontWeight: 700,
                     }}>{p}</button>
                   ))}
                 </div>
                 <span style={{ color: "#333" }}>vs</span>
                 <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                   <span style={{ fontSize: 11, color: "#555" }}>Team B:</span>
-                  {["Aggressive", "Conservative", "Balanced"].map(p => (
+                  {availableProfiles.map(p => (
                     <button key={p} onClick={() => setProfileB(p)} style={{
-                      padding: "5px 12px", borderRadius: 999, border: `1px solid ${profileB === p ? PROFILE_COLORS[p] : "#333"}`,
-                      background: profileB === p ? PROFILE_COLORS[p] + "22" : "transparent",
-                      color: profileB === p ? PROFILE_COLORS[p] : "#555", fontSize: 11, cursor: "pointer", fontWeight: 700,
+                      padding: "5px 12px", borderRadius: 999, border: `1px solid ${activeProfileB === p ? PROFILE_COLORS[p] : "#333"}`,
+                      background: activeProfileB === p ? PROFILE_COLORS[p] + "22" : "transparent",
+                      color: activeProfileB === p ? PROFILE_COLORS[p] : "#555", fontSize: 11, cursor: "pointer", fontWeight: 700,
                     }}>{p}</button>
                   ))}
                 </div>
@@ -675,15 +689,28 @@ export default function App() {
  
       {/* Content */}
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: 24 }}>
-        {tab === "sim" && <LiveSimulator profileA={profileA} profileB={profileB} key={profileA + profileB} />}
-        {tab === "theory" && <TheoryPanel />}
-        {tab === "winprob" && <WinProbPanel />}
-        {tab === "compare" && <ProfileComparePanel />}
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, padding: 14, marginBottom: 20, background: "#0f0f1a", border: "1px solid #ffffff12", borderRadius: 12 }}>
+          <span style={{ fontSize: 11, color: "#888", textTransform: "uppercase", letterSpacing: 1 }}>Probability model</span>
+          {[["cricsheet", "Cricsheet historical"], ["hand_set", "Hand-set demo"]].map(([id, label]) => (
+            <button key={id} type="button" onClick={() => setModel(id)} style={{ padding: "7px 12px", borderRadius: 999, border: `1px solid ${model === id ? "#4dff91" : "#333"}`, background: model === id ? "#4dff9122" : "transparent", color: model === id ? "#4dff91" : "#777", fontSize: 11, cursor: "pointer", fontWeight: 700 }}>{label}</button>
+          ))}
+          {model === "cricsheet" ? (
+            <span style={{ flexBasis: "100%", fontSize: 11, lineHeight: 1.5, color: "#9a9a9a" }}>
+              Trained on {CALIBRATED_MODEL.training.legal_balls.toLocaleString()} legal balls through {CALIBRATED_MODEL.training.season_end}; held out on {calibrationReport.holdout_legal_balls.toLocaleString()} legal balls in {calibrationReport.holdout_matches} matches from {calibrationReport.holdout_seasons.join(", ")}. The 2026 holdout scored faster than this model by {leagueValidation.Powerplay.runs_per_ball_absolute_error.toFixed(2)}, {leagueValidation.Middle.runs_per_ball_absolute_error.toFixed(2)}, and {leagueValidation.Death.runs_per_ball_absolute_error.toFixed(2)} runs per legal ball by phase. Scenario model only; not a match forecast.
+            </span>
+          ) : (
+            <span style={{ flexBasis: "100%", fontSize: 11, color: "#9a9a9a" }}>A hand-set educational baseline with no historical calibration.</span>
+          )}
+        </div>
+        {tab === "sim" && <LiveSimulator profileA={activeProfileA} profileB={activeProfileB} model={model} key={`${model}-${activeProfileA}-${activeProfileB}`} />}
+        {tab === "theory" && <TheoryPanel model={model} key={model} />}
+        {tab === "winprob" && <WinProbPanel model={model} key={model} />}
+        {tab === "compare" && <ProfileComparePanel model={model} key={model} />}
       </div>
  
       {/* Footer */}
       <div style={{ textAlign: "center", padding: "24px", borderTop: "1px solid #ffffff08", color: "#333", fontSize: 11 }}>
-        IPL Match Simulator · Markov Chain Ball-by-Ball Model · Stochastic Processes Project
+        IPL Match Simulator · Reproducible Probability Experiments · Cricsheet Attribution: cricsheet.org
       </div>
     </div>
   );

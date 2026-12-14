@@ -1,4 +1,6 @@
-// Pure simulation model. Probabilities are hand-set project assumptions, not fitted to match data.
+import calibratedModel from "./calibrated_model.json" with { type: "json" };
+
+// The hand-set model is retained as a transparent educational baseline.
  
 export const OUTCOMES = [0, 1, 2, 3, 4, 6, "W"];
 export const OUTCOME_RUNS = [0, 1, 2, 3, 4, 6, 0];
@@ -20,6 +22,36 @@ export const TEAM_PROFILES = {
     Death:        [0.22, 0.18, 0.07, 0.02, 0.23, 0.18, 0.10],
   },
 };
+
+export const CALIBRATED_MODEL = calibratedModel;
+export const MODEL_MODES = {
+  cricsheet: "Cricsheet historical model",
+  hand_set: "Hand-set educational model",
+};
+const CRICSHEET_PROFILES = Object.freeze(Object.keys(CALIBRATED_MODEL.profiles));
+const HAND_SET_PROFILES = Object.freeze(Object.keys(TEAM_PROFILES));
+
+export function getAvailableProfiles(model = "cricsheet") {
+  return model === "cricsheet"
+    ? CRICSHEET_PROFILES
+    : HAND_SET_PROFILES;
+}
+
+export function getOutcomeEvents(profile, phase, model = "hand_set") {
+  if (model === "cricsheet") {
+    const events = CALIBRATED_MODEL.profiles[profile]?.[phase];
+    if (!events) throw new Error(`Unknown historical profile or phase: ${profile}/${phase}`);
+    return events;
+  }
+  const probabilities = TEAM_PROFILES[profile]?.[phase];
+  if (!probabilities) throw new Error(`Unknown hand-set profile or phase: ${profile}/${phase}`);
+  return probabilities.map((probability, index) => ({
+    runs: OUTCOME_RUNS[index],
+    wickets: OUTCOMES[index] === "W" ? 1 : 0,
+    label: String(OUTCOMES[index]),
+    probability,
+  }));
+}
  
 export function getPhase(over) {
   if (over <= 6) return "Powerplay";
@@ -48,7 +80,7 @@ export function weightedChoice(probs, rng) {
   return probs.length - 1;
 }
  
-export function simulateInnings(profile, target = null, seed = 42) {
+export function simulateInnings(profile, target = null, seed = 42, model = "hand_set") {
   const rng = makeRng(seed);
   let totalRuns = 0, wickets = 0, totalBalls = 0;
   const phaseRuns = { Powerplay: 0, Middle: 0, Death: 0 };
@@ -59,13 +91,15 @@ export function simulateInnings(profile, target = null, seed = 42) {
  
   for (let over = 1; over <= 20; over++) {
     const phase = getPhase(over);
-    const probs = TEAM_PROFILES[profile][phase];
+    const events = getOutcomeEvents(profile, phase, model);
+    const probs = events.map((event) => event.probability);
     let runsThisOver = 0;
  
     for (let ball = 1; ball <= 6; ball++) {
       const idx = weightedChoice(probs, rng);
-      const outcome = OUTCOMES[idx];
-      const runs = OUTCOME_RUNS[idx];
+      const event = events[idx];
+      const outcome = event.label;
+      const runs = event.runs;
  
       totalRuns += runs;
       totalBalls++;
@@ -73,9 +107,9 @@ export function simulateInnings(profile, target = null, seed = 42) {
       phaseRuns[phase] += runs;
       phaseBalls[phase]++;
  
-      if (outcome === "W") {
-        wickets++;
-        phaseWickets[phase]++;
+      if (event.wickets > 0) {
+        wickets = Math.min(10, wickets + event.wickets);
+        phaseWickets[phase] += event.wickets;
       }
  
       const ballsSoFar = (over - 1) * 6 + ball;
@@ -106,29 +140,32 @@ export function simulateInnings(profile, target = null, seed = 42) {
   return { profile, totalRuns, wickets, balls: 120, oversStr: "20.0", runRate, phaseRuns, phaseWickets, phaseBalls, ballLog, overByOver, allOut: false };
 }
  
-export function theoreticalStats(profile) {
+export function theoreticalStats(profile, model = "hand_set") {
   const weight = { Powerplay: 36, Middle: 54, Death: 30 };
   const total = 120;
-  let overallRpb = 0, overallWp = 0;
+  let overallRpb = 0, overallWp = 0, overallWicketProb = 0;
   const results = {};
   for (const phase of ["Powerplay", "Middle", "Death"]) {
-    const probs = TEAM_PROFILES[profile][phase];
-    const expRuns = probs.reduce((s, p, i) => s + OUTCOME_RUNS[i] * p, 0);
-    const wicketP = probs[6];
-    results[phase] = { expRunsPerBall: expRuns, wicketProb: wicketP, expRunRate: expRuns * 6 };
+    const events = getOutcomeEvents(profile, phase, model);
+    const expRuns = events.reduce((sum, event) => sum + event.runs * event.probability, 0);
+    const wicketP = events.reduce((sum, event) => sum + (event.wickets > 0 ? event.probability : 0), 0);
+    const expWickets = events.reduce((sum, event) => sum + event.wickets * event.probability, 0);
+    const expRunsOnWicket = events.reduce((sum, event) => sum + (event.wickets > 0 ? event.runs * event.probability : 0), 0);
+    results[phase] = { expRunsPerBall: expRuns, wicketProb: wicketP, expWicketsPerBall: expWickets, expRunsOnWicket, expRunRate: expRuns * 6 };
     overallRpb += expRuns * (weight[phase] / total);
-    overallWp += wicketP * (weight[phase] / total);
+    overallWp += expWickets * (weight[phase] / total);
+    overallWicketProb += wicketP * (weight[phase] / total);
   }
-  results.Overall = { expRunsPerBall: overallRpb, wicketProb: overallWp, expTotalScore: overallRpb * 120, expWickets: overallWp * 120 };
+  results.Overall = { expRunsPerBall: overallRpb, wicketProb: overallWicketProb, expWicketsPerBall: overallWp, expTotalScore: overallRpb * 120, expWickets: overallWp * 120 };
   return results;
 }
  
-export function winProbabilityVsTarget(targets, chasingProfile, nSims, baseSeed) {
+export function winProbabilityVsTarget(targets, chasingProfile, nSims, baseSeed, model = "hand_set") {
   const result = {};
   for (const target of targets) {
     let wins = 0;
     for (let i = 0; i < nSims; i++) {
-      const inn = simulateInnings(chasingProfile, target, baseSeed + i);
+      const inn = simulateInnings(chasingProfile, target, baseSeed + i, model);
       if (inn.totalRuns >= target) wins++;
     }
     result[target] = wins / nSims;

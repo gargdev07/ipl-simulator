@@ -11,6 +11,10 @@ node_modules
 dist
 dist-ssr
 *.local
+data/ipl_json.zip
+data/raw/
+__pycache__/
+.pytest_cache/
 
 # Editor directories and files
 .vscode/*
