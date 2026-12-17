@@ -4,6 +4,8 @@ An interactive T20 innings simulator with a historical probability model, a hand
 
 **Live demo:** [ipl-simulator-virid.vercel.app](https://ipl-simulator-virid.vercel.app)
 
+The hosted version currently exposes the original simulator. The historical calibration described below is available in this pull request until the changes are merged and deployed.
+
 ## What it does
 
 - Simulates seeded 20-over innings and target chases.
