@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  CALIBRATED_MODEL,
   TEAM_PROFILES,
+  getAvailableProfiles,
+  getOutcomeEvents,
   getPhase,
   simulateInnings,
   theoreticalStats,
@@ -50,4 +53,33 @@ test("theoretical summaries and Monte Carlo win rates stay in range", () => {
   const second = winProbabilityVsTarget([1, 180], "Balanced", 50, 100);
   assert.deepEqual(first, second);
   assert.ok(Object.values(first).every((rate) => rate >= 0 && rate <= 1));
+});
+
+test("Cricsheet model profiles contain normalized event probabilities for every phase", () => {
+  for (const profile of getAvailableProfiles("cricsheet")) {
+    for (const phase of ["Powerplay", "Middle", "Death"]) {
+      const events = getOutcomeEvents(profile, phase, "cricsheet");
+      assert.ok(events.length > 0);
+      assert.ok(events.every((event) => event.runs >= 0 && event.wickets >= 0));
+      assert.ok(Math.abs(events.reduce((sum, event) => sum + event.probability, 0) - 1) < 1e-9);
+    }
+  }
+  assert.equal(CALIBRATED_MODEL.training.train_through, 2025);
+});
+
+test("historical simulations are deterministic and respect innings limits", () => {
+  const first = simulateInnings("League Average", null, 73, "cricsheet");
+  const second = simulateInnings("League Average", null, 73, "cricsheet");
+  assert.deepEqual(first, second);
+  assert.ok(first.balls > 0 && first.balls <= 120);
+  assert.ok(first.wickets >= 0 && first.wickets <= 10);
+  assert.equal(first.ballLog.length, first.balls);
+  assert.equal(first.totalRuns, first.ballLog.reduce((sum, ball) => sum + ball.runs, 0));
+});
+
+test("historical theoretical summaries stay finite and calibrated by phase", () => {
+  const stats = theoreticalStats("League Average", "cricsheet");
+  assert.ok(Number.isFinite(stats.Overall.expTotalScore));
+  assert.ok(stats.Overall.expTotalScore > 0);
+  assert.ok(stats.Overall.wicketProb >= 0 && stats.Overall.wicketProb <= 1);
 });

@@ -1,0 +1,167 @@
+{
+  "validation_method": "Chronological holdout by season; the selected model only uses seasons through train_through.",
+  "train_through": 2025,
+  "holdout_seasons": [
+    2026
+  ],
+  "holdout_matches": 74,
+  "holdout_legal_balls": 16664,
+  "holdout_profile_coverage": {
+    "known_training_batters_legal_balls": 15117,
+    "known_training_batters_fraction": 0.907165,
+    "unseen_training_batters_legal_balls": 1547
+  },
+  "metrics_by_batter_style_and_phase": {
+    "Conservative": {
+      "Powerplay": {
+        "legal_balls": 20,
+        "observed_runs_per_legal_ball": 1.5,
+        "observed_wickets_per_legal_ball": 0.0,
+        "model_runs_per_legal_ball": 1.149407,
+        "runs_per_ball_absolute_error": 0.350593,
+        "model_wickets_per_legal_ball": 0.041712,
+        "wicket_rate_absolute_error": 0.041712
+      },
+      "Middle": {
+        "legal_balls": 85,
+        "observed_runs_per_legal_ball": 1.070588,
+        "observed_wickets_per_legal_ball": 0.035294,
+        "model_runs_per_legal_ball": 1.142369,
+        "runs_per_ball_absolute_error": 0.071781,
+        "model_wickets_per_legal_ball": 0.044888,
+        "wicket_rate_absolute_error": 0.009594
+      },
+      "Death": {
+        "legal_balls": 146,
+        "observed_runs_per_legal_ball": 1.30137,
+        "observed_wickets_per_legal_ball": 0.075342,
+        "model_runs_per_legal_ball": 1.44893,
+        "runs_per_ball_absolute_error": 0.147561,
+        "model_wickets_per_legal_ball": 0.092376,
+        "wicket_rate_absolute_error": 0.017034
+      }
+    },
+    "Balanced": {
+      "Powerplay": {
+        "legal_balls": 1371,
+        "observed_runs_per_legal_ball": 1.592268,
+        "observed_wickets_per_legal_ball": 0.047411,
+        "model_runs_per_legal_ball": 1.291871,
+        "runs_per_ball_absolute_error": 0.300398,
+        "model_wickets_per_legal_ball": 0.039493,
+        "wicket_rate_absolute_error": 0.007918
+      },
+      "Middle": {
+        "legal_balls": 2069,
+        "observed_runs_per_legal_ball": 1.536974,
+        "observed_wickets_per_legal_ball": 0.046883,
+        "model_runs_per_legal_ball": 1.26379,
+        "runs_per_ball_absolute_error": 0.273184,
+        "model_wickets_per_legal_ball": 0.042934,
+        "wicket_rate_absolute_error": 0.003948
+      },
+      "Death": {
+        "legal_balls": 1306,
+        "observed_runs_per_legal_ball": 1.783308,
+        "observed_wickets_per_legal_ball": 0.075038,
+        "model_runs_per_legal_ball": 1.60979,
+        "runs_per_ball_absolute_error": 0.173518,
+        "model_wickets_per_legal_ball": 0.086325,
+        "wicket_rate_absolute_error": 0.011287
+      }
+    },
+    "Aggressive": {
+      "Powerplay": {
+        "legal_balls": 3448,
+        "observed_runs_per_legal_ball": 1.732019,
+        "observed_wickets_per_legal_ball": 0.041183,
+        "model_runs_per_legal_ball": 1.477405,
+        "runs_per_ball_absolute_error": 0.254614,
+        "model_wickets_per_legal_ball": 0.039315,
+        "wicket_rate_absolute_error": 0.001868
+      },
+      "Middle": {
+        "legal_balls": 4930,
+        "observed_runs_per_legal_ball": 1.579919,
+        "observed_wickets_per_legal_ball": 0.046045,
+        "model_runs_per_legal_ball": 1.468473,
+        "runs_per_ball_absolute_error": 0.111445,
+        "model_wickets_per_legal_ball": 0.04265,
+        "wicket_rate_absolute_error": 0.003395
+      },
+      "Death": {
+        "legal_balls": 1742,
+        "observed_runs_per_legal_ball": 1.902985,
+        "observed_wickets_per_legal_ball": 0.078071,
+        "model_runs_per_legal_ball": 1.902978,
+        "runs_per_ball_absolute_error": 7e-06,
+        "model_wickets_per_legal_ball": 0.077303,
+        "wicket_rate_absolute_error": 0.000768
+      }
+    },
+    "Unclassified": {
+      "Powerplay": {
+        "legal_balls": 439,
+        "observed_runs_per_legal_ball": 1.599089,
+        "observed_wickets_per_legal_ball": 0.063781,
+        "model_runs_per_legal_ball": null,
+        "runs_per_ball_absolute_error": null,
+        "model_wickets_per_legal_ball": null,
+        "wicket_rate_absolute_error": null
+      },
+      "Middle": {
+        "legal_balls": 671,
+        "observed_runs_per_legal_ball": 1.451565,
+        "observed_wickets_per_legal_ball": 0.050671,
+        "model_runs_per_legal_ball": null,
+        "runs_per_ball_absolute_error": null,
+        "model_wickets_per_legal_ball": null,
+        "wicket_rate_absolute_error": null
+      },
+      "Death": {
+        "legal_balls": 437,
+        "observed_runs_per_legal_ball": 1.590389,
+        "observed_wickets_per_legal_ball": 0.084668,
+        "model_runs_per_legal_ball": null,
+        "runs_per_ball_absolute_error": null,
+        "model_wickets_per_legal_ball": null,
+        "wicket_rate_absolute_error": null
+      }
+    },
+    "League Average": {
+      "Powerplay": {
+        "legal_balls": 5278,
+        "observed_runs_per_legal_ball": 1.683782,
+        "observed_wickets_per_legal_ball": 0.044524,
+        "model_runs_per_legal_ball": 1.326987,
+        "runs_per_ball_absolute_error": 0.356795,
+        "model_wickets_per_legal_ball": 0.039821,
+        "wicket_rate_absolute_error": 0.004703
+      },
+      "Middle": {
+        "legal_balls": 7755,
+        "observed_runs_per_legal_ball": 1.551773,
+        "observed_wickets_per_legal_ball": 0.046551,
+        "model_runs_per_legal_ball": 1.310872,
+        "runs_per_ball_absolute_error": 0.240901,
+        "model_wickets_per_legal_ball": 0.04316,
+        "wicket_rate_absolute_error": 0.00339
+      },
+      "Death": {
+        "legal_balls": 3631,
+        "observed_runs_per_legal_ball": 1.798127,
+        "observed_wickets_per_legal_ball": 0.077665,
+        "model_runs_per_legal_ball": 1.669354,
+        "runs_per_ball_absolute_error": 0.128773,
+        "model_wickets_per_legal_ball": 0.084698,
+        "wicket_rate_absolute_error": 0.007033
+      }
+    }
+  },
+  "limitations": [
+    "The test set is a historical temporal holdout, not a live prospective evaluation.",
+    "Batter style is a broad strike-rate grouping, not a player-specific or situation-aware model.",
+    "Independent event sampling ignores batter/bowler matchups, changing score pressure, strike rotation, and team composition.",
+    "The event bundling rule preserves legal-ball count but approximates where extra-delivery runs occur."
+  ]
+}
