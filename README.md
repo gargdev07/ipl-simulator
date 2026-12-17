@@ -4,7 +4,7 @@ An interactive T20 innings simulator with a historical probability model, a hand
 
 **Live demo:** [ipl-simulator-virid.vercel.app](https://ipl-simulator-virid.vercel.app)
 
-The hosted version currently exposes the original simulator. The historical calibration described below is available in this pull request until the changes are merged and deployed.
+The default branch includes the historical calibration and retains the original hand-set model as a selectable teaching baseline. The hosted simulator is deployed on Vercel.
 
 ## What it does
 
@@ -31,6 +31,16 @@ The training model underpredicted the 2026 league-average run rate. This is visi
 | Death | 3,631 | 1.669 | 1.798 | 0.129 |
 
 The 2026 scoring shift means this model should not be used to make forecasts. Updating it with 2026 data would require a new later-season holdout before making claims about performance.
+
+![Model and observed runs per legal ball by phase](docs/holdout-comparison.svg)
+
+The chart is generated from `reports/calibration.json` with `python scripts/plot_holdout.py`.
+
+## Application preview
+
+![Hosted simulator after a seeded match](docs/simulator-match.png)
+
+Captured from the hosted simulator with the historical model and seed 42. Results are simulated scenarios.
 
 ## Reproduce the model
 
